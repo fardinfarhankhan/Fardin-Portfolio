@@ -8,7 +8,7 @@ type RelatedWork = { label: string; kind: "Publication" | "Thesis" };
 function relatedWorkFor(topic: ResearchTopic | null): RelatedWork[] {
   if (!topic) return [];
   const pubs = PUBLICATIONS.filter((p) => p.topics.includes(topic)).map((p) => ({
-    label: p.citation.split("—")[1]?.trim() ?? p.citation,
+    label: p.title,
     kind: "Publication" as const,
   }));
   const theses = THESES.filter((t) => t.topics.includes(topic)).map((t) => ({

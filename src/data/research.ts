@@ -12,19 +12,30 @@ export const RESEARCH_INTERESTS = [
 export type ResearchTopic = (typeof RESEARCH_INTERESTS)[number];
 
 export type Publication = {
-  citation: string;
+  title: string;
+  authors: string[];
+  venue: string;
+  type: "Conference paper" | "Preprint" | "Journal article";
   status: string;
   role: "First author" | "Co-author" | "Author";
+  link: string;
   summary: string;
   topics: ResearchTopic[];
 };
 
+/** Name as it appears in author lists — highlighted on the research page. */
+export const SELF_AUTHOR = "Fardin Farhan Khan";
+
 export const PUBLICATIONS: Publication[] = [
   {
-    citation:
-      "Khan, F. F., Rishan, M. F., Masnun, M. R., & Tusher, M. S. R. — Behavioural Determinants of Intercity Rail Mode Choice in Bangladesh: Evidence from a Stated Preference Survey and Explainable Machine Learning",
-    status: "Under Review, ICACE 2026",
+    title:
+      "Behavioural Determinants of Intercity Rail Mode Choice in Bangladesh: Evidence from a Stated Preference Survey and Explainable Machine Learning",
+    authors: ["Fardin Farhan Khan", "Md. Fazlay Rahim Lasker Rishan", "M. R. Masnun", "M. S. R. Tusher"],
+    venue: "ICACE 2026",
+    type: "Conference paper",
+    status: "Under review",
     role: "First author",
+    link: "https://www.researchgate.net/publication/417945818_Behavioural_Determinants_of_Intercity_Rail_Mode_Choice_in_Bangladesh_Evidence_from_a_Stated_Preference_Survey_and_Explainable_Machine_Learning",
     summary:
       "Stated-preference survey of 3,991 passengers across nine corridors; integrates classical hypothesis testing with logistic regression and gradient-boosting models, SHAP/partial-dependence interpretation, and AHP–TOPSIS corridor prioritization.",
     topics: [
@@ -35,22 +46,43 @@ export const PUBLICATIONS: Publication[] = [
     ],
   },
   {
-    citation:
-      "Lasker, M. F., Khan, F., Masnun, M. R., & Tusher, M. S. — A Comparative Evaluation of Econometric and Machine-Learning Approaches for Modelling Working-Class Travel-Mode Choice in Narayanganj City Corporation, Bangladesh",
-    status: "Under Review, ICACE 2026",
+    title:
+      "Comparative Analysis of Econometric and Machine Learning Approaches for Working-Class Travel Mode Choice Prediction: A Household Travel Survey of Narayanganj City Corporation, Bangladesh",
+    authors: ["Md. Fazlay Rahim Lasker Rishan", "Fardin Farhan Khan", "M. R. Masnun", "M. S. R. Tusher"],
+    venue: "ICACE 2026",
+    type: "Conference paper",
+    status: "Under review",
     role: "Co-author",
+    link: "https://www.researchgate.net/publication/417945761_Comparative_Analysis_of_Econometric_and_Machine_Learning_Approaches_for_Working-Class_Travel_Mode_Choice_Prediction_A_Household_Travel_Survey_of_Narayanganj_City_Corporation_Bangladesh",
     summary:
       "Household travel survey of 4,528 households / 12,862 individuals; multinomial logit benchmarked against six supervised ML classifiers with SHAP explainability, fairness assessment, and policy-scenario simulation.",
     topics: ["Travel Behaviour Modelling", "Machine Learning for Transportation", "Explainable AI"],
   },
   {
-    citation:
-      "Khan, F. F. — A Data-Driven Approach for Prioritizing Black Spots and Safety Interventions on the Dhaka–Mymensingh National Highway (N3), Bangladesh",
-    status: "Under Review, ICCE 2026",
+    title:
+      "A Data-Driven Statistical Approach for Prioritizing Black Spots and Safety Interventions on the Dhaka–Mymensingh National Highway (N3), Bangladesh",
+    authors: ["Fardin Farhan Khan"],
+    venue: "ICCE 2026",
+    type: "Conference paper",
+    status: "Under review",
     role: "First author",
+    link: "https://www.researchgate.net/publication/418451515_A_Data-Driven_Statistical_Approach_for_Prioritizing_Black_Spots_and_Safety_Interventions_on_the_Dhaka-Mymensingh_National_Highway_N3_Bangladesh",
     summary:
       "Three-stage framework combining time-series trend analysis, GIS-based Getis-Ord Gi* hotspot detection, and Fault Tree Analysis to prioritize crash black spots and safety interventions.",
     topics: ["Road Safety Analytics", "Transportation Systems Analysis"],
+  },
+  {
+    title:
+      "Do Statistical Fairness Guarantees Survive New Data? Adapting Threshold Modification to Deep Learning Crash-Injury Prediction for Equitable Road Safety Planning",
+    authors: ["Fardin Farhan Khan"],
+    venue: "ResearchGate",
+    type: "Preprint",
+    status: "Preprint",
+    role: "First author",
+    link: "https://www.researchgate.net/publication/418287883_Do_Statistical_Fairness_Guarantees_Survive_New_Data_Adapting_Threshold_Modification_to_Deep_Learning_Crash-Injury_Prediction_for_Equitable_Road_Safety_Planning",
+    summary:
+      "Tests whether statistical fairness guarantees from threshold modification hold when applied to deep-learning crash-injury severity prediction on new data, with implications for equitable road safety planning.",
+    topics: ["Road Safety Analytics", "Machine Learning for Transportation", "Explainable AI", "Transport Policy"],
   },
 ];
 

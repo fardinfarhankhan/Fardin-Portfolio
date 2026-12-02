@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Reveal } from "@/components/motion/Reveal";
 import { ResearchMap } from "@/components/sections/ResearchMap";
-import { PUBLICATIONS, THESES, RESEARCH_PROJECTS, RESEARCH_SKILLS } from "@/data/research";
+import { PUBLICATIONS, THESES, RESEARCH_PROJECTS, RESEARCH_SKILLS, SELF_AUTHOR } from "@/data/research";
 import { PROFILE } from "@/data/profile";
 
 export const metadata: Metadata = {
@@ -38,7 +38,7 @@ export default function ResearchPage() {
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
           <Reveal className="flex flex-wrap items-baseline justify-between gap-4">
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-[var(--color-mist)]">
-              Publications &amp; working papers
+              Publications &amp; preprints
             </p>
             <a
               href={PROFILE.social.researchgate}
@@ -54,19 +54,52 @@ export default function ResearchPage() {
           </Reveal>
           <div className="mt-8 flex flex-col gap-8">
             {PUBLICATIONS.map((pub, i) => (
-              <Reveal key={pub.citation} delayMs={i * 60} className="border-t border-[var(--color-line)] pt-6">
+              <Reveal key={pub.title} delayMs={i * 60} className="border-t border-[var(--color-line)] pt-6">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="rounded-full border border-[var(--color-accent)] px-2.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.06em] text-[var(--color-accent)]">
                     {pub.role}
                   </span>
-                  <span className="font-mono text-xs text-[var(--color-mist)]">{pub.status}</span>
+                  <span className="rounded-full border border-[var(--color-line)] px-2.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.06em] text-[var(--color-mist)]">
+                    {pub.type}
+                  </span>
+                  <span className="font-mono text-xs text-[var(--color-mist)]">
+                    {pub.type === "Preprint" ? pub.status : `${pub.status} · ${pub.venue}`}
+                  </span>
                 </div>
-                <p className="mt-3 max-w-3xl font-display text-lg font-medium leading-snug text-[var(--color-ink)]">
-                  {pub.citation}
+                <a
+                  href={pub.link}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="group mt-3 block max-w-3xl font-display text-lg font-medium leading-snug text-[var(--color-ink)] transition-colors hover:text-[var(--color-accent)]"
+                >
+                  {pub.title}
+                </a>
+                <p className="mt-2 max-w-3xl text-sm text-[var(--color-ink-soft)]">
+                  {pub.authors.map((author, j) => (
+                    <span key={author}>
+                      {author === SELF_AUTHOR ? (
+                        <span className="font-semibold text-[var(--color-ink)]">{author}</span>
+                      ) : (
+                        author
+                      )}
+                      {j < pub.authors.length - 1 ? ", " : ""}
+                    </span>
+                  ))}
                 </p>
                 <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--color-ink-soft)]">
                   {pub.summary}
                 </p>
+                <a
+                  href={pub.link}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[var(--color-accent)] hover:underline"
+                >
+                  View on ResearchGate
+                  <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3">
+                    <path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" stroke="currentColor" strokeWidth="1.3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </a>
               </Reveal>
             ))}
           </div>
