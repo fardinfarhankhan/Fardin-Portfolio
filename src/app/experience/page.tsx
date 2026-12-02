@@ -4,6 +4,7 @@ import { Timeline, TimelineItem } from "@/components/sections/Timeline";
 import { Reveal } from "@/components/motion/Reveal";
 import { CountUp } from "@/components/motion/CountUp";
 import { EXPERIENCE } from "@/data/experience";
+import { VISIBILITY } from "@/data/visibility";
 
 const STATS = [
   { value: 50, suffix: "+", label: "EOIs led" },
@@ -13,8 +14,9 @@ const STATS = [
 
 export const metadata: Metadata = {
   title: "Experience",
-  description:
-    "Fardin Farhan Khan's professional career — business development and engineering consulting alongside media, campaign, and event work.",
+  description: VISIBILITY.otherExperience
+    ? "Fardin Farhan Khan's professional career — business development and engineering consulting alongside media, campaign, and event work."
+    : "Fardin Farhan Khan's professional career in business development and engineering consulting.",
 };
 
 export default function ExperiencePage() {
@@ -23,7 +25,11 @@ export default function ExperiencePage() {
       <PageHeader
         eyebrow="Experience"
         title="Professional timeline"
-        description="Business development and engineering consulting, alongside a parallel track in media, campaigns, and event production."
+        description={
+          VISIBILITY.otherExperience
+            ? "Business development and engineering consulting, alongside a parallel track in media, campaigns, and event production."
+            : "Business development and engineering consulting across transport, water, and power infrastructure."
+        }
       />
 
       <div className="mx-auto max-w-[1100px] px-5 pt-16 sm:px-8 sm:pt-24">

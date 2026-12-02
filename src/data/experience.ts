@@ -1,3 +1,5 @@
+import { isVisible, type VisibilityGroup } from "./visibility";
+
 export type ExperienceEntry = {
   organization: string;
   organizationBlurb?: string;
@@ -10,13 +12,15 @@ export type ExperienceEntry = {
   logo?: string;
   logoWidth?: number;
   logoHeight?: number;
+  /** Hidden while this group is switched off in visibility.ts. */
+  visibilityGroup?: VisibilityGroup;
 };
 
 /**
  * Reverse-chronological by start date. Duty bullets are taken close to
  * verbatim from the CV/bio (lightly cleaned for punctuation only).
  */
-export const EXPERIENCE: ExperienceEntry[] = [
+const ALL_EXPERIENCE: ExperienceEntry[] = [
   {
     organization: "SMEC International Pty Ltd.",
     logo: "/images/experience/smec.jpg",
@@ -64,6 +68,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
   },
   {
     organization: "Chalkboard Communications Ltd.",
+    visibilityGroup: "otherExperience",
     logo: "/images/experience/chalkboard-communications.webp",
     logoWidth: 2000,
     logoHeight: 600,
@@ -86,6 +91,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
   },
   {
     organization: "Syndic Atelier Ltd.",
+    visibilityGroup: "otherExperience",
     logo: "/images/experience/syndic-atelier.png",
     logoWidth: 1424,
     logoHeight: 373,
@@ -110,6 +116,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
   },
   {
     organization: "Rantages.INC",
+    visibilityGroup: "otherExperience",
     logo: "/images/experience/rantages.jpg",
     logoWidth: 448,
     logoHeight: 446,
@@ -130,3 +137,5 @@ export const EXPERIENCE: ExperienceEntry[] = [
     ],
   },
 ];
+
+export const EXPERIENCE = ALL_EXPERIENCE.filter(isVisible);

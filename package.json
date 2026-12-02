@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "show-hidden": "node scripts/visibility.mjs show",
+    "hide-hidden": "node scripts/visibility.mjs hide",
+    "visibility": "node scripts/visibility.mjs status"
   },
   "dependencies": {
     "clsx": "^2.1.1",

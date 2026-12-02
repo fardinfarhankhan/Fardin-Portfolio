@@ -1,3 +1,5 @@
+import { isVisible, type VisibilityGroup } from "./visibility";
+
 export type EducationEntry = {
   degree: string;
   major?: string;
@@ -14,6 +16,8 @@ export type EducationEntry = {
   image?: string;
   /** Institution's official website. */
   link?: string;
+  /** Hidden while this group is switched off in visibility.ts. */
+  visibilityGroup?: VisibilityGroup;
 };
 
 /**
@@ -22,7 +26,7 @@ export type EducationEntry = {
  * them; the narrative bio's education list didn't repeat every date,
  * so some entries carry only "Result" instead of a period.
  */
-export const EDUCATION: EducationEntry[] = [
+const ALL_EDUCATION: EducationEntry[] = [
   {
     degree: "Master of Engineering (M.Engg.)",
     major: "Transportation Safety",
@@ -31,6 +35,7 @@ export const EDUCATION: EducationEntry[] = [
     period: "May 2026 – Present",
     image: "/images/education/buet.jpg",
     link: "https://www.buet.ac.bd/web/",
+    visibilityGroup: "buetEducation",
   },
   {
     degree: "Master of Science (M.Sc.)",
@@ -83,7 +88,7 @@ export const EDUCATION: EducationEntry[] = [
  * page can show it as expandable detail rather than cluttering the
  * timeline itself.
  */
-export const COURSEWORK_TERMS: { term: string; courses: string[] }[] = [
+const ALL_COURSEWORK_TERMS: { term: string; courses: string[]; visibilityGroup?: VisibilityGroup }[] = [
   {
     term: "Term I",
     courses: [
@@ -221,5 +226,9 @@ export const COURSEWORK_TERMS: { term: string; courses: string[] }[] = [
   {
     term: "M.Engg. Transportation Safety (BUET, ARI)",
     courses: ["Safety Data Analysis and Modeling I", "Fundamentals of Road Safety"],
+    visibilityGroup: "buetEducation",
   },
 ];
+
+export const EDUCATION = ALL_EDUCATION.filter(isVisible);
+export const COURSEWORK_TERMS = ALL_COURSEWORK_TERMS.filter(isVisible);

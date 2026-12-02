@@ -1,3 +1,5 @@
+import { VISIBILITY } from "./visibility";
+
 /**
  * Core profile facts, verified directly from Fardin's CV and
  * biographical material. Nothing here is inferred or invented.
@@ -35,7 +37,11 @@ export const PROFILE = {
     "I work at the intersection of transportation, data, infrastructure and human behaviour.",
 
   professionalOverview:
-    "I am a Civil Engineer with a Master's degree in Applied Statistics and Data Science from Jahangirnagar University, currently pursuing a Master of Engineering in Transportation Safety at Bangladesh University of Engineering and Technology, specializing in transportation systems, travel behaviour, and data-driven infrastructure planning. My work focuses on applying statistical and computational methods to analyze mobility patterns and support efficient and sustainable transport solutions, particularly in developing country contexts.",
+    "I am a Civil Engineer with a Master's degree in Applied Statistics and Data Science from Jahangirnagar University" +
+    (VISIBILITY.buetEducation
+      ? ", currently pursuing a Master of Engineering in Transportation Safety at Bangladesh University of Engineering and Technology,"
+      : ",") +
+    " specializing in transportation systems, travel behaviour, and data-driven infrastructure planning. My work focuses on applying statistical and computational methods to analyze mobility patterns and support efficient and sustainable transport solutions, particularly in developing country contexts.",
 
   professionalOverviewContinued:
     "Professionally, I work as an Assistant Manager – Business Development at SMEC, where I contribute to large-scale infrastructure projects across the transport, water, and power sectors, funded by organizations such as ADB, the World Bank, and JICA. My role includes strategic market analysis, proposal development, project coordination, and stakeholder engagement. I have contributed to 50+ EOIs and 30+ RFPs for projects valued between USD 1M–120M, supporting the successful acquisition of approximately USD 38M in consultancy assignments. I have also engaged in media, branding, and communication initiatives across 40+ projects with organizations including United Nations Development Programme, bKash, Pathao, Ericsson, and Grameenphone.",
